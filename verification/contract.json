@@ -1,0 +1,8 @@
+{
+  "scope": "读取 OIDC 发现文档，匹配根发行者和 HTTPS JWKS 地址。未验证 ID Token 或密钥轮换。调用方管理已连通的套接字及超时。仅本地 HTTP/1.1 模拟，要求 Content-Length，正文上限 1 MiB。无 TLS 或真实服务验证。",
+  "domain": "8 组发行者交叉匹配，错误后输出保持。",
+  "mutant": [
+    "    if !a || !b || issuer != expected || !starts_with(issuer, \"https://\") || !starts_with(keys, \"https://\") || keys.len <= 8 || !safe_field(keys) { return false; }",
+    "    if !a || !b || issuer == expected || !starts_with(issuer, \"https://\") || !starts_with(keys, \"https://\") || keys.len <= 8 || !safe_field(keys) { return false; }"
+  ]
+}
