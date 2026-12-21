@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `29353a2017fd760e741d51b485bbd78dc4c1af7f`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `4ecdea1e5b72757960a5c9df6ce866faa10295bd`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为读取 OIDC 发现文档，匹配根发行者和 HTTPS JWKS 地址。未验证 ID Token 或密钥轮换。调用方管理已连通的套接字及超时。仅本地 HTTP/1.1 模拟，要求 Content-Length，正文上限 1 MiB。无 TLS 或真实服务验证。
 - [独立判据及枚举](model.k) 生成 64 个观察值，期望为真的有 8 个，为假的有 56 个。
 - 输入边界为8 组发行者交叉匹配，错误后输出保持。
