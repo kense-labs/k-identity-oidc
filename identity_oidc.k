@@ -6,7 +6,7 @@ import json;
 
 struct Header { name: u8[..63] = "", value: u8[..511] = "" }
 struct Headers { items: Header[32] = [Header { .. }; 32], n: i64 = 0 }
-fn lower(c: u8) -> u8 { return if c >= 'A' && c <= 'Z' { c + 32 } else { c }; }
+inline fn lower(c: u8) -> u8 { return if c >= 'A' && c <= 'Z' { c + 32 } else { c }; }
 fn lookup(h: Headers&, name: const u8[:]) -> i64 {
     for i in h.n { if h.items[i].name.len != name.len { continue; }
         var match_name = true; for j in name.len { if lower(name[j]) != lower(h.items[i].name[j]) { match_name = false; } }
@@ -41,7 +41,7 @@ fn parse_message(s: const u8[:], limit: i64, m: Message&) -> bool {
     next.offset = h + 4; next.end = next.offset + size; m = next; return true;
 }
 
-fn safe_field(s: const u8[:]) -> bool {
+inline fn safe_field(s: const u8[:]) -> bool {
     if s.len == 0 { return false; } for c in s { if c < 33 || c >= 127 { return false; } } return true;
 }
 fn request(sock: i64, method: const u8[:], host: const u8[:], path: const u8[:], headers: const u8[:], data: const u8[:], status: i64, out: u8[>..]&) -> bool {
@@ -58,13 +58,13 @@ fn request(sock: i64, method: const u8[:], host: const u8[:], path: const u8[:],
     return false;
 }
 
-fn metadata(s: const u8[:], expected: const u8[:], out: u8[>..]&) -> bool {
+inline fn metadata(s: const u8[:], expected: const u8[:], out: u8[>..]&) -> bool {
     var d: json::Node[>..] = []; var raw: u8[>..] = []; let root, err = json::parse(s, d, raw);
     let issuer, a = json::as_string(json::member(root, "issuer")); let keys, b = json::as_string(json::member(root, "jwks_uri"));
     if !a || !b || issuer != expected || !starts_with(issuer, "https://") || !starts_with(keys, "https://") || keys.len <= 8 || !safe_field(keys) { return false; }
     out.append(keys); return true;
 }
-fn discover_issuer(sock: i64, host: const u8[:], out: u8[>..]&) -> bool {
+inline fn discover_issuer(sock: i64, host: const u8[:], out: u8[>..]&) -> bool {
     var b: u8[>..] = []; let expected = str("https://", host);
     return request(sock, "GET", host, "/.well-known/openid-configuration", "", "", 200, b) && metadata(b, expected, out);
 }
